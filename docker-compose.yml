@@ -1,12 +1,12 @@
 version: "3.8"
 
 services:
-  application:
+  colaborahub_20_application:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    image: application
-    container_name: application
+    image: colaborahub_20_application
+    container_name: colaborahub_20_application
     tty: true
     ports:
       - "9090:9000"
@@ -15,11 +15,11 @@ services:
     networks:
       - laravel_app
     depends_on:
-      - mssql
+      - colaborahub_20_mssql
 
-  nginx:
+  colaborahub_20_nginx:
     image: nginx:alpine
-    container_name: nginx
+    container_name: colaborahub_20_nginx
     ports:
       - "80:80"
     volumes:
@@ -28,11 +28,11 @@ services:
     networks:
       - laravel_app
     depends_on:
-      - application
+      - colaborahub_20_application
 
-  mssql:
+  colaborahub_20_mssql:
     image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: mssql
+    container_name: colaborahub_20_mssql
     environment:
       SA_PASSWORD: "Junin@Padaria123"
       ACCEPT_EULA: "Y"
